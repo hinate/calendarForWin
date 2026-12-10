@@ -1,0 +1,22 @@
+[package]
+name = "calendarForWin"
+version = "1.0.0"
+description = "macOS 风格 Windows 桌面日历（支持系统托盘、桌面月历嵌入、黄历与云同步）"
+authors = ["calendarForWin"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "image-ico"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

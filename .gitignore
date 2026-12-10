@@ -1,0 +1,17 @@
+src-tauri/target/
+src-tauri/gen/
+**/*.rs.bk
+Cargo.lock
+*.exe
+*.msi
+*.dll
+*.pdb
+calendarforwin_store.json
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log

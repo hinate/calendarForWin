@@ -1,0 +1,45 @@
+name: Release calendarForWin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Ensure dist/index.html exists
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/index.html") -and (Test-Path "macos_calendar.html")) {
+            New-Item -ItemType Directory -Path "dist" -Force | Out-Null
+            Copy-Item "macos_calendar.html" "dist/index.html" -Force
+          }
+
+      - name: Build and Release with Tauri Action
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: .
+          tagName: v__VERSION__
+          releaseName: 'calendarForWin v__VERSION__'
+          releaseBody: '点击下方 Assets 下载 `calendarForWin_x64-setup.exe` 安装包体验。'
+          releaseDraft: false
+          prerelease: false
